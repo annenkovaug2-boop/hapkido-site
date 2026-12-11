@@ -1,0 +1,1135 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Хапкидо — Путь гармонии и контроля</title>
+  <style>
+    :root {
+      --primary: #0b2a4a;
+      --primary-light: #1e4a76;
+      --accent: #c8102e;
+      --accent-light: #e63946;
+      --bg: #f8f9fa;
+      --text: #212529;
+      --muted: #6c757d;
+      --card: #ffffff;
+      --border: #dee2e6;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      --radius: 14px;
+      --transition: 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ---------- Header / Nav ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(11, 42, 74, 0.97);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.25rem;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      background: var(--accent);
+      border-radius: 50%;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 2px;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.75rem;
+      cursor: pointer;
+      padding: 0.25rem 0.5rem;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #071c30 0%, #0b2a4a 45%, #1e4a76 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      padding-top: 70px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(200, 16, 46, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.05) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-light);
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 2rem;
+      max-width: 650px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-outline:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ---------- Sections ---------- */
+    section {
+      padding: 5rem 0;
+    }
+
+    section:nth-child(even) {
+      background: #fff;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+      max-width: 750px;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: var(--accent);
+      margin-top: 0.75rem;
+      border-radius: 2px;
+    }
+
+    /* ---------- Cards / Grid ---------- */
+    .grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p,
+    .card li {
+      color: #495057;
+      font-size: 0.98rem;
+    }
+
+    .card ul {
+      padding-left: 1.2rem;
+      margin-top: 0.4rem;
+    }
+
+    .card ul li {
+      margin-bottom: 0.35rem;
+    }
+
+    .accent-card {
+      border-left: 5px solid var(--accent);
+    }
+
+    .icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(11, 42, 74, 0.08);
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ---------- Timeline ---------- */
+    .timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 30px;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--accent), var(--primary-light));
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 80px;
+      margin-bottom: 2rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      border: 5px solid var(--accent);
+      box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.15);
+      z-index: 1;
+    }
+
+    .timeline-year {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-item h4 {
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    /* ---------- Principles ---------- */
+    .principle-card {
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .principle-symbol {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    .principle-card h3 {
+      font-size: 1.4rem;
+    }
+
+    .principle-card .korean {
+      color: var(--muted);
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    /* ---------- Table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      min-width: 650px;
+    }
+
+    th, td {
+      padding: 1rem 1.1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f1f5f9;
+    }
+
+    /* ---------- Competition cards ---------- */
+    .comp-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .comp-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .comp-date {
+      display: inline-block;
+      background: rgba(200, 16, 46, 0.1);
+      color: var(--accent);
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      align-self: flex-start;
+    }
+
+    .comp-card h3 {
+      font-size: 1.1rem;
+      margin-top: 0.2rem;
+    }
+
+    .comp-location {
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .comp-card p {
+      font-size: 0.92rem;
+      color: #495057;
+    }
+
+    /* ---------- Lists ---------- */
+    .styled-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .styled-list li {
+      position: relative;
+      padding-left: 1.8rem;
+      margin-bottom: 0.7rem;
+      color: #343a40;
+    }
+
+    .styled-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.75);
+      padding: 2.5rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(255, 255, 255, 0.4);
+    }
+
+    footer .footer-logo {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ---------- Animations ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--primary);
+        flex-direction: column;
+        padding: 1.5rem 0;
+        gap: 1rem;
+        transform: translateY(-150%);
+        transition: transform var(--transition);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .nav-links a {
+        font-size: 1rem;
+      }
+
+      .timeline::before {
+        left: 16px;
+      }
+
+      .timeline-item {
+        padding-left: 55px;
+      }
+
+      .timeline-item::before {
+        left: 6px;
+        width: 20px;
+        height: 20px;
+        border-width: 4px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 3.5rem 0;
+      }
+
+      .hero {
+        min-height: 90vh;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#hero" class="logo">
+          <span>合</span> Хапкидо
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Меню">☰</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">О хапкидо</a></li>
+          <li><a href="#history">История</a></li>
+          <li><a href="#philosophy">Философия</a></li>
+          <li><a href="#technique">Техника</a></li>
+          <li><a href="#comparison">Сравнение</a></li>
+          <li><a href="#federations">Федерации</a></li>
+          <li><a href="#russia">В России</a></li>
+          <li><a href="#competitions">Соревнования 2026</a></li>
+          <li><a href="#conclusion">Заключение</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Хапкидо:<br>путь <span>гармонии</span> и контроля</h1>
+          <p>Корейское боевое искусство, объединяющее удары, броски, болевые приёмы и работу с оружием. Универсальная система реального боя, построенная на принципах воды, круга и не-сопротивления.</p>
+          <div class="hero-buttons">
+            <a href="#about" class="btn btn-primary">Узнать больше</a>
+            <a href="#competitions" class="btn btn-outline">Соревнования 2026</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">Что такое хапкидо</h2>
+        <p class="section-subtitle">Корейское боевое искусство самозащиты, в котором гармония и энергия соединяются в единый путь.</p>
+        <div class="grid grid-3">
+          <div class="card reveal">
+            <div class="icon-badge">合</div>
+            <h3>Хап — гармония</h3>
+            <p>Координация, соединение, умение сливаться с движением противника, не противопоставляя силу силе.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon-badge">氣</div>
+            <h3>Ки — энергия</h3>
+            <p>Внутренняя жизненная сила, дыхание и намерение, которые направляют каждое техническое действие.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon-badge">道</div>
+            <h3>До — путь</h3>
+            <p>Учение и образ жизни. Хапкидо — не только спорт, но и система самосовершенствования.</p>
+          </div>
+        </div>
+        <div class="grid grid-2" style="margin-top: 2rem;">
+          <div class="card accent-card reveal">
+            <h3>Универсальная система</h3>
+            <p>Хапкидо включает удары руками и ногами, броски, болевые приёмы на суставы, удушения, воздействие на нервные точки и работу с традиционным оружием. Это не спортивное единоборство в классическом смысле, а система реального боя и самозащиты.</p>
+          </div>
+          <div class="card accent-card reveal">
+            <h3>Связь с айкидо</h3>
+            <p>Название совпадает с японским <strong>айкидо</strong>, что подчёркивает глубокую историческую связь. Однако хапкидо — самостоятельное корейское искусство с собственным техническим и философским лицом.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HISTORY ===== -->
+    <section id="history">
+      <div class="container">
+        <h2 class="section-title">История хапкидо</h2>
+        <p class="section-subtitle">От японского айки-дзюцу Дайто-рю до современной корейской системы самозащиты.</p>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-year">1904</div>
+            <h4>Рождение основателя</h4>
+            <p>В Корее родился <strong>Чой Йонг Соль</strong> — будущий ключевой мастер, заложивший техническую и философскую базу хапкидо.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-year">1919</div>
+            <h4>Переезд в Японию</h4>
+            <p>В 15 лет Чой оказался в Японии, где начал изучать боевые искусства.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-year">1920–1940-е</div>
+            <h4>Ученик Такэда Сокаку</h4>
+            <p>Чой стал учеником легендарного мастера <strong>Такэда Сокаку</strong>, создателя айки-дзюцу <strong>Дайто-рю</strong>. Провёл у него около 25 лет.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-year">После 1945</div>
+            <h4>Возвращение в Корею</h4>
+            <p>После Второй мировой войны Чой вернулся в Корею и начал преподавать свою систему.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-year">1948</div>
+            <h4>Сотрудничество с Со Бок Сопом</h4>
+            <p>Чой познакомился с <strong>Со Бок Сопом</strong>, который помог в развитии тренировочной базы.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-year">1959</div>
+            <h4>Появление названия «хапкидо»</h4>
+            <p>Ученик Чоя <strong>Джи Хан Дже</strong> добавил корейские ударные техники и дал синтезированной системе название <strong>хапкидо</strong>.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-3" style="margin-top: 2.5rem;">
+          <div class="card reveal">
+            <h3>Японские корни</h3>
+            <p>Техническая база восходит к <strong>айки-дзюцу Дайто-рю</strong>.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Корейские традиции</h3>
+            <p><strong>Тхэккён</strong> — искусство работы ногами, <strong>юсуль</strong> — точечные удары и воздействие на жизненные точки.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Философская основа</h3>
+            <p>Корейская школа <strong>кидо</strong> (путь энергии) и концепция <strong>восьми триграмм</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PHILOSOPHY ===== -->
+    <section id="philosophy">
+      <div class="container">
+        <h2 class="section-title">Философия и принципы</h2>
+        <p class="section-subtitle">Чой Йонг Соль построил философию хапкидо на образе воды: она не имеет формы, огибает препятствия и принимает форму сосуда.</p>
+
+        <div class="grid grid-3">
+          <div class="card principle-card reveal">
+            <div class="principle-symbol">和</div>
+            <h3>Хва</h3>
+            <p class="korean">Hwa — гармония</p>
+            <p>Не противопоставлять силу силе, а сливаться с движением противника, используя его импульс.</p>
+          </div>
+          <div class="card principle-card reveal">
+            <div class="principle-symbol">流</div>
+            <h3>Ю</h3>
+            <p class="korean">Yu — текучесть</p>
+            <p>Быть как вода: не «застывать» в блоке или захвате, а непрерывно перетекать из одной техники в другую.</p>
+          </div>
+          <div class="card principle-card reveal">
+            <div class="principle-symbol">圓</div>
+            <h3>Вон</h3>
+            <p class="korean">Won — круг</p>
+            <p>Использовать дуги и окружности вместо прямолинейного сопротивления. Даже жёсткие техники строятся на круговом движении.</p>
+          </div>
+        </div>
+
+        <div class="card accent-card reveal" style="margin-top: 2rem;">
+          <h3>Принцип воды</h3>
+          <p>Техника хапкидо может быть предельно жёсткой или утончённо мягкой в зависимости от обстоятельств. Гибкость и адаптивность — основа системы. Если противник толкает, хапкидока не упирается, а движется в том же направлении, используя его импульс для броска.</p>
+        </div>
+
+        <h3 style="margin-top: 2.5rem; color: var(--primary);">Нравственные правила практикующего</h3>
+        <p style="color: var(--muted); margin-bottom: 1.2rem;">Чой Йонг Соль сформулировал 10 правил. Ключевые из них:</p>
+        <div class="grid grid-2">
+          <ul class="styled-list reveal">
+            <li>Помнить, что вся природа есть энергия.</li>
+            <li>Развивать свои энергетические способности.</li>
+            <li>Использовать энергию природы по восьми направлениям.</li>
+            <li>Главная цель — самооборона, а не агрессия.</li>
+          </ul>
+          <ul class="styled-list reveal">
+            <li>Заботиться о благоденствии страны и человечества.</li>
+            <li>Уважать порядок, мораль и личность другого.</li>
+            <li>Уважать все другие боевые искусства.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TECHNIQUE ===== -->
+    <section id="technique">
+      <div class="container">
+        <h2 class="section-title">Технический арсенал</h2>
+        <p class="section-subtitle">Хапкидо — комплексная система, включающая удары, броски, болевые приёмы, удушения и работу с оружием.</p>
+
+        <div class="grid grid-4">
+          <div class="card reveal">
+            <h3>Удары ногами</h3>
+            <p>Широкий спектр ударов, сопоставимый с тхэквондо: высокие, прыжковые, круговые и подсечки. В прикладной самозащите приоритет — низким и средним ударам.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Броски</h3>
+            <p>База восходит к Дайто-рю и дзюдо: котэ-гаэси, бросок через бедро, через плечо, подножки, «бросок самопожертвования».</p>
+          </div>
+          <div class="card reveal">
+            <h3>Болевые приёмы</h3>
+            <p>Часто служат входом в бросок или контролем после него. Ключевой элемент — контроль запястья и предплечья одновременно.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Удушения и точки</h3>
+            <p>Воздействие на нервные точки и биологически активные зоны, удушающие приёмы.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2.5rem; color: var(--primary);">Работа с оружием</h3>
+        <div class="grid grid-4" style="margin-top: 1rem;">
+          <div class="card reveal"><h3>Танбон</h3><p>Короткая палка.</p></div>
+          <div class="card reveal"><h3>Чипхэньи</h3><p>Трость.</p></div>
+          <div class="card reveal"><h3>Яанбон</h3><p>Шест.</p></div>
+          <div class="card reveal"><h3>ССанджольбон</h3><p>Двойной цеп (нунчаку).</p></div>
+          <div class="card reveal"><h3>Ти</h3><p>Пояс / верёвка.</p></div>
+          <div class="card reveal"><h3>Нож и меч</h3><p>Традиционное оружие.</p></div>
+        </div>
+        <p style="margin-top: 1rem; color: var(--muted);">Каждая школа может добавлять собственные виды оружия. Работа с оружием рассматривается как продолжение принципов движения тела.</p>
+      </div>
+    </section>
+
+    <!-- ===== COMPARISON ===== -->
+    <section id="comparison">
+      <div class="container">
+        <h2 class="section-title">Хапкидо в сравнении</h2>
+        <p class="section-subtitle">На шкале «жёсткое — мягкое» хапкидо занимает промежуточное положение: мягкие техники айкидо + жёсткие техники тхэквондо.</p>
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr>
+                <th>Критерий</th>
+                <th>Хапкидо</th>
+                <th>Айкидо</th>
+                <th>Тхэквондо</th>
+                <th>Дзюдо</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Происхождение</strong></td>
+                <td>Дайто-рю + корейские традиции</td>
+                <td>Дайто-рю</td>
+                <td>Корейские ударные традиции</td>
+                <td>Дзю-дзюцу</td>
+              </tr>
+              <tr>
+                <td><strong>Удары руками/ногами</strong></td>
+                <td>Развитая техника рук и ног</td>
+                <td>Минимально</td>
+                <td>Акцент на ноги</td>
+                <td>Практически нет</td>
+              </tr>
+              <tr>
+                <td><strong>Броски и болевые</strong></td>
+                <td>Есть, часто как вход в бросок</td>
+                <td>Есть</td>
+                <td>Ограниченно</td>
+                <td>Основной арсенал</td>
+              </tr>
+              <tr>
+                <td><strong>Работа с оружием</strong></td>
+                <td>Широкий арсенал</td>
+                <td>Ограниченно</td>
+                <td>Нет</td>
+                <td>Нет</td>
+              </tr>
+              <tr>
+                <td><strong>Философия</strong></td>
+                <td>Хва, Ю, Вон</td>
+                <td>Гармония, не-сопротивление</td>
+                <td>Скорость и сила</td>
+                <td>Максимальная эффективность</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RANKS ===== -->
+    <section id="ranks">
+      <div class="container">
+        <h2 class="section-title">Пояса и ранги</h2>
+        <p class="section-subtitle">Традиционная система включает 10 кыпов (ученических степеней) и даны (мастерские степени).</p>
+        <div class="grid grid-3">
+          <div class="card reveal">
+            <h3>Ученические степени</h3>
+            <p>10–9 кып — белый пояс, 8–7 кып — жёлтый, 6–5 кып — зелёный, 4–3 кып — синий, 2–1 кып — красный.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Мастерские степени</h3>
+            <p>Чёрный пояс — 1 дан и выше. В разных федерациях цветовые схемы могут незначительно отличаться.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Путь развития</h3>
+            <p>От базовой техники и координации — к прикладным сценариям, работе с оружием и наставничеству.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEDERATIONS ===== -->
+    <section id="federations">
+      <div class="container">
+        <h2 class="section-title">Крупнейшие федерации мира</h2>
+        <p class="section-subtitle">Существует множество международных и национальных объединений, каждое из которых развивает своё видение хапкидо.</p>
+        <div class="grid grid-2">
+          <ul class="styled-list reveal">
+            <li><strong>International Hapkido Federation</strong> — основатель Менг Джэ Нам.</li>
+            <li><strong>Korea Hapkido Federation</strong> — основатель Чи Хан Джэ.</li>
+            <li><strong>Global Hapkido Federation</strong> — основатель Хан Чун Ду.</li>
+          </ul>
+          <ul class="styled-list reveal">
+            <li><strong>World Sinmoo Hapkido Federation</strong> — основатель Чи Хан Джэ.</li>
+            <li><strong>World Hapkido Federation</strong> — основатель Мён Кван Сик.</li>
+            <li><strong>World Hapkido Association</strong> — президент Хван Ин Сик.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RUSSIA ===== -->
+    <section id="russia">
+      <div class="container">
+        <h2 class="section-title">Хапкидо в России</h2>
+        <p class="section-subtitle">С 2019 года развивается Федерация хапкидо России, а с 2026 года вид спорта получил статус общероссийской спортивной федерации.</p>
+        <div class="grid grid-2">
+          <div class="card accent-card reveal">
+            <h3>Официальный статус</h3>
+            <p>В 2019 году создана <strong>Федерация хапкидо России</strong>. В 2026 году федерация получила права и обязанности общероссийской спортивной федерации по виду спорта «хапкидо».</p>
+          </div>
+          <div class="card accent-card reveal">
+            <h3>Соревновательная система</h3>
+            <p>Проводятся чемпионаты и первенства России, Кубок России. Разработаны единые соревновательные правила, поскольку в Корее существует много школ со своими регламентами.</p>
+          </div>
+        </div>
+        <div class="card reveal" style="margin-top: 1.5rem;">
+          <h3>Сильнейшие регионы</h3>
+          <p>Санкт-Петербург, Новосибирск, Иркутская область, Дагестан. В числе известных организаторов и тренеров — <strong>Демид Момот</strong>, президент Федерации хапкидо России.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPETITIONS 2026 ===== -->
+    <section id="competitions">
+      <div class="container">
+        <h2 class="section-title">Крупные соревнования 2026</h2>
+        <p class="section-subtitle">Календарь 2026 года демонстрирует развитие хапкидо как полноценной спортивной дисциплины — от региональных отборов до чемпионатов мира и континентов.</p>
+
+        <h3 style="color: var(--primary); margin-bottom: 1rem;">🌍 Мировые и международные</h3>
+        <div class="grid grid-3">
+          <div class="card comp-card reveal">
+            <span class="comp-date">21–25 сентября 2026</span>
+            <h3>Чемпионат мира (Open World Hapkido Championship)</h3>
+            <div class="comp-location">📍 Чолпон-Ата, Кыргызстан</div>
+            <p>Главное событие года на берегу озера Иссык-Куль. Среди призёров — представители России (два золота и бронза) и Азербайджана (13 медалей).</p>
+          </div>
+          <div class="card comp-card reveal">
+            <span class="comp-date">14–15 августа 2026</span>
+            <h3>Чемпионат Азии (Asian Hapkido Championships)</h3>
+            <div class="comp-location">📍 Гонконг, Sham Shui Po Sport Centre</div>
+            <p>Континентальное первенство, которое проводится раз в четыре года. Участвовали спортсмены из Гонконга, Таиланда, Малайзии, Индонезии, Камбоджи и других стран.</p>
+          </div>
+          <div class="card comp-card reveal">
+            <span class="comp-date">6–7 июня 2026</span>
+            <h3>Чемпионат Европы (Open European Hapkido Championship)</h3>
+            <div class="comp-location">📍 Аахен, Германия</div>
+            <p>16-й открытый чемпионат Европы. Около 200 спортсменов из европейских стран, представители семи nations.</p>
+          </div>
+        </div>
+
+        <h3 style="color: var(--primary); margin-top: 2.5rem; margin-bottom: 1rem;">🇷🇺 Всероссийские</h3>
+        <div class="grid grid-3">
+          <div class="card comp-card reveal">
+            <span class="comp-date">24–27 апреля 2026</span>
+            <h3>Чемпионат и Первенство России</h3>
+            <div class="comp-location">📍 Казань, Дворец единоборств «Ак Барс»</div>
+            <p>Главный национальный старт сезона. Отборочный этап для сборной России на чемпионат и первенство мира в Кыргызстане. В общекомандном зачёте победила сборная Дагестана.</p>
+          </div>
+          <div class="card comp-card reveal">
+            <span class="comp-date">5 декабря 2026</span>
+            <h3>Кубок России</h3>
+            <div class="comp-location">📍 Иркутск, спорткомплекс «Байкал Арена»</div>
+            <p>Финал Кубка страны впервые принимал Иркутск. Более 250 спортсменов из 21 региона. Параллельно прошли всероссийские соревнования «Байкальский шторм» для юношей и девушек 12–17 лет.</p>
+          </div>
+          <div class="card comp-card reveal">
+            <span class="comp-date">20–23 ноября 2026</span>
+            <h3>Кубок Президента Федерации хапкидо России</h3>
+            <div class="comp-location">📍 Санкт-Петербург</div>
+            <p>Всероссийские соревнования, включая отдельные физкультурные мероприятия для детей до 12 лет.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MODERN ===== -->
+    <section id="modern">
+      <div class="container">
+        <h2 class="section-title">Прикладное значение и современность</h2>
+        <p class="section-subtitle">Хапкидо изучается в спецподразделениях, армии и интегрируется в современные системы подготовки бойцов.</p>
+        <div class="grid grid-2">
+          <div class="card reveal">
+            <h3>Спецподразделения и полиция</h3>
+            <p>Хапкидо используется как система самозащиты и задержания в ряде стран. В армии Республики Корея программа на основе хапкидо преподаётся призывникам.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Олимпийское признание</h3>
+            <p>Хапкидо было представлено как показательный вид на Олимпийских играх 1988 года в Сеуле.</p>
+          </div>
+          <div class="card reveal">
+            <h3>ММА и современные единоборства</h3>
+            <p>Техники хапкидо частично интегрированы в подготовку бойцов ММА: контроль запястья, клинч, входы в болевые приёмы.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Спортивные дисциплины</h3>
+            <p>Поединки в весовых категориях, приёмы самообороны, постановочный поединок, комплексы с оружием, командные и артистические выступления.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MASTERS ===== -->
+    <section id="masters">
+      <div class="container">
+        <h2 class="section-title">Известные мастера и школы</h2>
+        <p class="section-subtitle">Люди, определившие облик хапкидо в XX и XXI веке.</p>
+        <div class="grid grid-3">
+          <div class="card reveal">
+            <h3>Чой Йонг Соль</h3>
+            <p>Основатель технической базы хапкидо, ученик Такэда Сокаку.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Джи Хан Дже</h3>
+            <p>Систематизатор и популяризатор хапкидо, основатель Sinmoo Hapkido. Дал системе название в 1959 году.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Менг Джэ Нам</h3>
+            <p>Основатель International Hapkido Federation и Ханкидо.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Демид Момот</h3>
+            <p>Президент Федерации хапкидо России, заметная фигура в российском хапкидо.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Герхард Хермански</h3>
+            <p>Известный современный инструктор (Германия).</p>
+          </div>
+          <div class="card reveal">
+            <h3>Перри Цмугг</h3>
+            <p>Известный современный инструктор (Австрия).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONCLUSION ===== -->
+    <section id="conclusion">
+      <div class="container">
+        <h2 class="section-title">Заключение</h2>
+        <p class="section-subtitle">Хапкидо — целостная боевая система, искусство гармонии, контроля и адаптации.</p>
+        <div class="grid grid-2">
+          <div class="card accent-card reveal">
+            <h3>Ключевые идеи</h3>
+            <ul class="styled-list">
+              <li>Хапкидо — не только спорт, но и система реального боя и самосовершенствования.</li>
+              <li>Принципы Хва, Ю и Вон лежат в основе каждой техники.</li>
+              <li>Живая традиция, развивающаяся в спортивном и прикладном направлениях.</li>
+            </ul>
+          </div>
+          <div class="card reveal">
+            <h3>Источники</h3>
+            <ul class="styled-list">
+              <li>Aikido.ru — история и философия хапкидо.</li>
+              <li>RRI.co.id — обзор истории и принципов.</li>
+              <li>Fight Encyclopedia — технический анализ и прикладное применение.</li>
+              <li>Федерация хапкидо России — современное состояние в РФ.</li>
+              <li>Wikipedia (EN/RU) — общая структура и федерации.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-logo">合 Хапкидо</div>
+      <p>Путь гармонии, энергии и контроля. Материал подготовлен для презентации и ознакомительных целей.</p>
+      <p style="margin-top: 0.75rem;">© 2026. Все права на текстовое содержание принадлежат их авторам.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Мобильное меню
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      navToggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+    });
+
+    // Закрытие меню при клике по ссылке
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.textContent = '☰';
+      });
+    });
+
+    // Подсветка активного пункта меню при скролле
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '-80px 0px -50% 0px',
+      threshold: 0
+    };
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navItems.forEach(item => {
+            item.classList.remove('active');
+            if (item.getAttribute('href') === '#' + id) {
+              item.classList.add('active');
+            }
+          });
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => navObserver.observe(section));
+
+    // Анимация появления элементов
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  </script>
+
+</body>
+</html>
+```
